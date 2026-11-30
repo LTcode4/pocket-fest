@@ -1,6 +1,6 @@
 # 節慶輕遊 Pocket Fest
 
-節慶小遊戲合輯：滑動卡片挑一款，打開瀏覽器就能玩。點點風格、無圖片，所有圖案都是 SVG 點陣即時產生。
+節慶小遊戲合輯，輕量快速 AI 製作，無圖低容量高支援度。
 
 正式連結：https://pocket-fest.web-interactive.org
 
