@@ -1,40 +1,25 @@
 <template>
   <q-page class="relative h-full overflow-hidden bg-black text-white">
-    <div class="dither-dots stars pointer-events-none absolute inset-0" />
-    <SnowFall :count="26" :colors="CONFETTI" />
+    <FestBackdrop :theme="theme" />
 
-    <div class="relative flex h-full flex-col items-center pb-[5%] pt-[9%]">
+    <div class="relative flex h-full flex-col items-center pb-[4%] pt-[7%]">
       <header class="flex flex-col items-center px-6">
-        <h1
-          class="title flex items-center font-black leading-none"
-          :class="{ 'title-latin': locale === 'en' }"
-          :aria-label="t('home.titleLabel')">
-          <span
-            v-for="g in titleChars"
-            :key="g.i"
-            class="title-char"
-            :style="{
-              width: `${g.w}em`,
-              '--stroke': STROKES[g.i % STROKES.length],
-              '--pop': `${0.15 + g.i * 0.08}s`,
-              '--hop': `${1.2 + g.i * 0.18}s`,
-            }">
-            <svg class="char-body" :viewBox="`0 -16 ${g.w * 100} 128`" aria-hidden="true">
-              <text class="t-shadow" :x="g.w * 50" y="95">{{ g.ch }}</text>
-              <text class="t-main" :x="g.w * 50" y="88">{{ g.ch }}</text>
-            </svg>
-          </span>
-        </h1>
-        <p class="subtitle font-xmas anim-jelly mt-3 text-gold">{{ t('home.subtitle') }}</p>
-        <p
-          class="tagline mt-2 text-body text-white/60"
-          :class="locale === 'en' ? 'tracking-wide' : 'tracking-widest'">
-          {{ t('home.tagline') }}
+        <div class="title-box flex items-center justify-center">
+          <transition name="title-swap" mode="out-in">
+            <component
+              :is="theme === 'xmas' ? XmasTitle : HalloweenTitle"
+              :key="`${theme}-${locale}`"
+              :text="TITLES[locale]"
+              :latin="locale === 'en'" />
+          </transition>
+        </div>
+        <p class="subtitle font-xmas anim-jelly mt-2" :style="{ color: GAMES[active].accent }">
+          {{ t('home.subtitle') }}
         </p>
       </header>
 
       <section
-        class="relative mt-[5%] min-h-0 w-full flex-1"
+        class="deck relative mt-[1%] min-h-0 w-full flex-1"
         aria-roledescription="carousel"
         :aria-label="t('home.list')">
         <div
@@ -52,34 +37,24 @@
             :aria-label="`${i + 1} / ${GAMES.length}`"
             aria-roledescription="slide">
             <div
-              class="card relative flex h-full flex-col items-center"
-              :class="{ 'is-soon': !game.url }"
+              class="card relative flex w-full flex-col items-center"
               :style="{ '--accent': game.accent }">
               <div class="card-dots dither-dots pointer-events-none absolute inset-0" />
-              <div class="relative flex w-full items-center justify-between">
-                <span class="chip font-xmas">{{ game.festival[locale] }}</span>
-                <span class="date font-xmas">{{ game.date }}</span>
-              </div>
+              <CardDeco :theme="game.theme" />
               <div class="emblem anim-float relative" :style="{ animationDelay: `${-i * 0.7}s` }">
                 <DotShape v-if="seen.has(i)" :parts="game.art" :step="3.4" />
               </div>
+              <span class="chip font-xmas relative">{{ game.festival[locale] }}</span>
               <h2 class="card-title relative font-black">{{ game.title[locale] }}</h2>
               <p class="card-desc relative mt-1 text-body text-white/60">{{ game.desc[locale] }}</p>
-              <ul v-if="game.tags[locale].length" class="relative mt-2 flex gap-1">
-                <li v-for="tag in game.tags[locale]" :key="tag" class="tag">{{ tag }}</li>
-              </ul>
               <div class="flex-1" />
               <a
-                v-if="game.url"
                 :href="gameUrl(game, locale)"
                 class="play-btn chubby-btn relative w-full py-2 text-title font-black text-white"
                 :class="locale === 'en' ? 'tracking-[0.2em]' : 'tracking-[0.3em]'"
                 :tabindex="i === active ? 0 : -1">
                 {{ t('home.play') }}
               </a>
-              <span v-else class="soon-btn relative w-full py-2 text-title font-black">
-                {{ t('home.soon') }}
-              </span>
             </div>
           </article>
           <div class="spacer" aria-hidden="true" />
@@ -90,14 +65,14 @@
           :disabled="active === 0"
           :aria-label="t('home.prev')"
           @click="goTo(active - 1)">
-          ‹
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19" /></svg>
         </button>
         <button
           class="arrow arrow-right"
           :disabled="active === GAMES.length - 1"
           :aria-label="t('home.next')"
           @click="goTo(active + 1)">
-          ›
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19" /></svg>
         </button>
       </section>
 
@@ -127,29 +102,15 @@
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import DotShape from 'components/DotShape.vue';
-import SnowFall from 'components/SnowFall.vue';
+import CardDeco from 'components/CardDeco.vue';
+import FestBackdrop from 'components/FestBackdrop.vue';
+import HalloweenTitle from 'components/titles/HalloweenTitle.vue';
+import XmasTitle from 'components/titles/XmasTitle.vue';
 import { GAMES, gameUrl } from 'src/data/games';
 import { locale, t } from 'src/i18n';
 import type { Locale } from 'src/i18n';
 
-const CONFETTI = [
-  'var(--c-white)',
-  'var(--c-red)',
-  'var(--c-green)',
-  'var(--c-orange)',
-  'var(--c-gold)',
-];
-const STROKES = ['var(--c-red)', 'var(--c-orange)', 'var(--c-green)', 'var(--c-gold)'];
 const TITLES: Record<Locale, string> = { zh: '節慶輕遊', en: 'POCKET FEST' };
-const LATIN_WIDTH: Record<string, number> = { ' ': 0.3, T: 0.66, S: 0.68, E: 0.66, F: 0.62 };
-
-const titleChars = computed(() =>
-  Array.from(TITLES[locale.value]).map((ch, i) => ({
-    ch,
-    i,
-    w: locale.value === 'en' ? (LATIN_WIDTH[ch] ?? 0.76) : 1.06,
-  })),
-);
 
 const router = useRouter();
 const switchTo = computed(() => ({
@@ -161,6 +122,7 @@ const switchTo = computed(() => ({
 const trackRef = ref<HTMLElement>();
 const active = ref(0);
 const seen = reactive(new Set<number>([0]));
+const theme = computed(() => GAMES[active.value].theme);
 
 function slots() {
   return Array.from(trackRef.value?.querySelectorAll<HTMLElement>('.card-slot') ?? []);
@@ -285,67 +247,19 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.stars {
-  opacity: 0.3;
-  mask-image: radial-gradient(ellipse at 50% 0%, black 0%, transparent 65%);
-  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, black 0%, transparent 65%);
+.title-box {
+  height: 4.5rem;
 }
-
-.title {
-  font-size: 3.4rem;
-  gap: 0.04em;
+.title-swap-enter-active,
+.title-swap-leave-active {
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
 }
-.title-latin {
-  font-size: 2.6rem;
-  gap: 0;
-}
-.title-char {
-  display: block;
-  height: 1.28em;
-  animation: anim-pop 0.6s var(--pop) cubic-bezier(0.3, 1.8, 0.5, 1) both;
-}
-.char-body {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  transform-origin: 50% 100%;
-  animation: hop 3.2s var(--hop) ease-in-out infinite;
-}
-@keyframes hop {
-  0%,
-  22%,
-  100% {
-    transform: translateY(0) scale(1, 1);
-  }
-  7% {
-    transform: translateY(-14%) scale(0.94, 1.08);
-  }
-  14% {
-    transform: translateY(0) scale(1.08, 0.9);
-  }
-}
-.title-char text {
-  font-family: 'Noto Sans TC', sans-serif;
-  font-size: 100px;
-  font-weight: 900;
-  text-anchor: middle;
-  stroke-linejoin: round;
-  paint-order: stroke;
-}
-.title-latin .title-char text {
-  font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
-  font-weight: 700;
-}
-.t-main {
-  fill: var(--c-white);
-  stroke: var(--stroke);
-  stroke-width: 11px;
-}
-.t-shadow {
-  fill: var(--c-black);
-  stroke: var(--c-black);
-  stroke-width: 11px;
+.title-swap-enter-from,
+.title-swap-leave-to {
+  opacity: 0;
+  transform: scale(0.85);
 }
 .subtitle {
   font-size: var(--fs-title);
@@ -354,16 +268,24 @@ onBeforeUnmount(() => {
     0 3px 0 var(--c-black),
     0 0 14px rgba(255, 211, 107, 0.5);
 }
-.tagline {
-  animation: anim-rise 0.6s 0.5s both;
-}
 
+.deck {
+  --slot: 64%;
+  --gap: 4%;
+}
+@supports (container-type: size) {
+  .deck {
+    container-type: size;
+    --slot: min(64cqw, calc((100cqh - 6rem) * 2 / 3));
+    --gap: 4cqw;
+  }
+}
 .track {
   position: relative;
   display: flex;
   height: 100%;
-  gap: 4%;
-  padding: 0.6rem 0 1rem;
+  gap: var(--gap);
+  padding: 3.4rem 0 2.6rem;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
@@ -380,15 +302,18 @@ onBeforeUnmount(() => {
   cursor: grabbing;
 }
 .spacer {
-  flex: 0 0 14%;
+  flex: 0 0 calc((100% - var(--slot)) / 2 - var(--gap));
 }
 .card-slot {
-  flex: 0 0 64%;
+  display: flex;
+  align-items: center;
+  flex: 0 0 var(--slot);
   scroll-snap-align: center;
   scroll-snap-stop: always;
 }
 .card {
-  padding: 1rem 1rem 1.1rem;
+  aspect-ratio: 2 / 3;
+  padding: 0 1rem 1.1rem;
   border: 3px dotted var(--accent);
   border-radius: 1.6rem;
   background:
@@ -414,15 +339,10 @@ onBeforeUnmount(() => {
   font-size: var(--fs-body);
   box-shadow: 0 2px 0 var(--c-black-60);
 }
-.date {
-  color: var(--accent);
-  font-size: var(--fs-body);
-  letter-spacing: 0.08em;
-}
 .emblem {
-  width: 52%;
+  width: 68%;
   aspect-ratio: 1;
-  margin: 0.4rem 0 0.2rem;
+  margin: -34% 0 0.4rem;
   filter: drop-shadow(0 0 14px var(--accent));
 }
 .card-title {
@@ -437,32 +357,19 @@ onBeforeUnmount(() => {
   min-height: 3em;
   line-height: 1.5;
 }
-.tag {
-  padding: 0 0.5rem;
-  border: 1.5px dotted var(--c-white-60);
-  border-radius: 999px;
-  font-size: 0.7rem;
-  color: var(--c-white-60);
-}
 .play-btn {
   display: block;
   background: var(--accent);
   text-decoration: none;
 }
-.soon-btn {
-  display: block;
-  border: 3px dotted var(--c-white-60);
-  border-radius: 999px;
-  color: var(--c-white-60);
-}
-.is-soon .emblem {
-  opacity: 0.75;
-  animation-duration: 4.5s;
-}
 
 .arrow {
   position: absolute;
-  top: 42%;
+  top: calc(50% + 0.4rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
   width: 2.2rem;
   height: 2.2rem;
   margin-top: -1.1rem;
@@ -470,10 +377,17 @@ onBeforeUnmount(() => {
   border-radius: 50%;
   background: var(--c-black-60);
   color: var(--c-white);
-  font-size: 1.5rem;
-  line-height: 1;
   cursor: pointer;
   transition: opacity 0.2s;
+}
+.arrow svg {
+  width: 55%;
+  height: 55%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .arrow:disabled {
   opacity: 0;
