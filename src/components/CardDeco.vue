@@ -86,21 +86,21 @@ const DRIPS = [
   background: radial-gradient(circle, var(--c-white) 1.3px, transparent 1.7px) 0 0 / 4px 4px;
   filter: drop-shadow(0 0 6px var(--c-white-60));
   -webkit-mask-image:
-    radial-gradient(ellipse 11% 70% at 6% 100%, #000 96%, transparent 100%),
-    radial-gradient(ellipse 11% 95% at 20% 100%, #000 96%, transparent 100%),
-    radial-gradient(ellipse 11% 80% at 34% 100%, #000 96%, transparent 100%),
-    radial-gradient(ellipse 11% 100% at 48% 100%, #000 96%, transparent 100%),
-    radial-gradient(ellipse 11% 85% at 62% 100%, #000 96%, transparent 100%),
-    radial-gradient(ellipse 11% 95% at 76% 100%, #000 96%, transparent 100%),
-    radial-gradient(ellipse 11% 70% at 90% 100%, #000 96%, transparent 100%);
+    radial-gradient(ellipse 10% 60% at 10% 100%, #000 96%, transparent 100%),
+    radial-gradient(ellipse 10% 90% at 23% 100%, #000 96%, transparent 100%),
+    radial-gradient(ellipse 10% 78% at 36% 100%, #000 96%, transparent 100%),
+    radial-gradient(ellipse 10% 100% at 50% 100%, #000 96%, transparent 100%),
+    radial-gradient(ellipse 10% 82% at 64% 100%, #000 96%, transparent 100%),
+    radial-gradient(ellipse 10% 92% at 77% 100%, #000 96%, transparent 100%),
+    radial-gradient(ellipse 10% 62% at 90% 100%, #000 96%, transparent 100%);
   mask-image:
-    radial-gradient(ellipse 11% 70% at 6% 100%, #000 96%, transparent 100%),
-    radial-gradient(ellipse 11% 95% at 20% 100%, #000 96%, transparent 100%),
-    radial-gradient(ellipse 11% 80% at 34% 100%, #000 96%, transparent 100%),
-    radial-gradient(ellipse 11% 100% at 48% 100%, #000 96%, transparent 100%),
-    radial-gradient(ellipse 11% 85% at 62% 100%, #000 96%, transparent 100%),
-    radial-gradient(ellipse 11% 95% at 76% 100%, #000 96%, transparent 100%),
-    radial-gradient(ellipse 11% 70% at 90% 100%, #000 96%, transparent 100%);
+    radial-gradient(ellipse 10% 60% at 10% 100%, #000 96%, transparent 100%),
+    radial-gradient(ellipse 10% 90% at 23% 100%, #000 96%, transparent 100%),
+    radial-gradient(ellipse 10% 78% at 36% 100%, #000 96%, transparent 100%),
+    radial-gradient(ellipse 10% 100% at 50% 100%, #000 96%, transparent 100%),
+    radial-gradient(ellipse 10% 82% at 64% 100%, #000 96%, transparent 100%),
+    radial-gradient(ellipse 10% 92% at 77% 100%, #000 96%, transparent 100%),
+    radial-gradient(ellipse 10% 62% at 90% 100%, #000 96%, transparent 100%);
 }
 .lights {
   top: 4%;
