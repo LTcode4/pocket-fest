@@ -16,11 +16,6 @@
         <p class="subtitle font-xmas anim-jelly mt-2" :style="{ color: GAMES[active].accent }">
           {{ t('home.subtitle') }}
         </p>
-        <p
-          class="tagline mt-2 text-body text-white/60"
-          :class="locale === 'en' ? 'tracking-wide' : 'tracking-widest'">
-          {{ t('home.tagline') }}
-        </p>
       </header>
 
       <section
@@ -70,14 +65,14 @@
           :disabled="active === 0"
           :aria-label="t('home.prev')"
           @click="goTo(active - 1)">
-          ‹
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19" /></svg>
         </button>
         <button
           class="arrow arrow-right"
           :disabled="active === GAMES.length - 1"
           :aria-label="t('home.next')"
           @click="goTo(active + 1)">
-          ›
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19" /></svg>
         </button>
       </section>
 
@@ -273,9 +268,6 @@ onBeforeUnmount(() => {
     0 3px 0 var(--c-black),
     0 0 14px rgba(255, 211, 107, 0.5);
 }
-.tagline {
-  animation: anim-rise 0.6s 0.5s both;
-}
 
 .deck {
   --slot: 64%;
@@ -373,7 +365,11 @@ onBeforeUnmount(() => {
 
 .arrow {
   position: absolute;
-  top: 42%;
+  top: calc(50% + 0.4rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
   width: 2.2rem;
   height: 2.2rem;
   margin-top: -1.1rem;
@@ -381,10 +377,17 @@ onBeforeUnmount(() => {
   border-radius: 50%;
   background: var(--c-black-60);
   color: var(--c-white);
-  font-size: 1.5rem;
-  line-height: 1;
   cursor: pointer;
   transition: opacity 0.2s;
+}
+.arrow svg {
+  width: 55%;
+  height: 55%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .arrow:disabled {
   opacity: 0;
