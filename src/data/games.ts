@@ -145,3 +145,29 @@ export const STAR: DotPart[] = [
     tone: 'gold',
   },
 ];
+
+export const TREE: DotPart[] = [
+  { d: 'M44 82H56V98H44Z', tone: 'red' },
+  { d: 'M50 44L88 86H12Z', tone: 'green' },
+  { d: 'M50 28L80 64H20Z', tone: 'green' },
+  { d: 'M50 14L72 44H28Z', tone: 'green' },
+  { d: 'M30 60Q50 70 74 56L76 60Q50 76 28 64Z', tone: 'gold' },
+  { d: 'M24 80Q52 90 82 74L84 78Q52 96 22 84Z', tone: 'gold' },
+  {
+    d: [
+      [40, 38],
+      [60, 50],
+      [36, 70],
+      [62, 74],
+      [50, 60],
+    ]
+      .map(([x, y]) => ellipse(x, y, 4, 4))
+      .join(''),
+    tone: 'red',
+  },
+  {
+    d: `${ellipse(56, 36, 3.5, 3.5)}${ellipse(44, 54, 3.5, 3.5)}${ellipse(72, 80, 3.5, 3.5)}`,
+    tone: 'white',
+  },
+  { d: 'M50 0L54 9L63 9L56 15L59 24L50 18L41 24L44 15L37 9L46 9Z', tone: 'gold' },
+];

@@ -1,7 +1,6 @@
 <template>
   <div class="deco pointer-events-none absolute inset-0" aria-hidden="true">
     <template v-if="theme === 'xmas'">
-      <div class="snow-cap absolute" />
       <svg class="lights absolute" viewBox="0 0 120 30" preserveAspectRatio="none">
         <path class="wire" d="M0 4Q30 30 60 12T120 6" />
         <circle
@@ -16,6 +15,9 @@
       </svg>
       <div class="flake absolute">
         <DotShape :parts="SNOWFLAKE" :step="5" />
+      </div>
+      <div class="tree absolute">
+        <DotShape :parts="TREE" :step="3.4" />
       </div>
       <div class="star absolute">
         <DotShape :parts="STAR" :step="6" />
@@ -48,7 +50,7 @@
 
 <script setup lang="ts">
 import DotShape from 'components/DotShape.vue';
-import { BAT, SNOWFLAKE, SPIDER, STAR } from 'src/data/games';
+import { BAT, SNOWFLAKE, SPIDER, STAR, TREE } from 'src/data/games';
 import type { Theme } from 'src/data/games';
 
 defineProps<{ theme: Theme }>();
@@ -78,30 +80,6 @@ const DRIPS = [
 </script>
 
 <style scoped>
-.snow-cap {
-  top: -1.1rem;
-  left: -6%;
-  width: 112%;
-  height: 1.9rem;
-  background: radial-gradient(circle, var(--c-white) 1.3px, transparent 1.7px) 0 0 / 4px 4px;
-  filter: drop-shadow(0 0 6px var(--c-white-60));
-  -webkit-mask-image:
-    radial-gradient(ellipse 10% 60% at 10% 100%, #000 96%, transparent 100%),
-    radial-gradient(ellipse 10% 90% at 23% 100%, #000 96%, transparent 100%),
-    radial-gradient(ellipse 10% 78% at 36% 100%, #000 96%, transparent 100%),
-    radial-gradient(ellipse 10% 100% at 50% 100%, #000 96%, transparent 100%),
-    radial-gradient(ellipse 10% 82% at 64% 100%, #000 96%, transparent 100%),
-    radial-gradient(ellipse 10% 92% at 77% 100%, #000 96%, transparent 100%),
-    radial-gradient(ellipse 10% 62% at 90% 100%, #000 96%, transparent 100%);
-  mask-image:
-    radial-gradient(ellipse 10% 60% at 10% 100%, #000 96%, transparent 100%),
-    radial-gradient(ellipse 10% 90% at 23% 100%, #000 96%, transparent 100%),
-    radial-gradient(ellipse 10% 78% at 36% 100%, #000 96%, transparent 100%),
-    radial-gradient(ellipse 10% 100% at 50% 100%, #000 96%, transparent 100%),
-    radial-gradient(ellipse 10% 82% at 64% 100%, #000 96%, transparent 100%),
-    radial-gradient(ellipse 10% 92% at 77% 100%, #000 96%, transparent 100%),
-    radial-gradient(ellipse 10% 62% at 90% 100%, #000 96%, transparent 100%);
-}
 .lights {
   top: 4%;
   left: -10%;
@@ -139,10 +117,28 @@ const DRIPS = [
     transform: rotate(360deg);
   }
 }
+.tree {
+  left: -30%;
+  bottom: -9%;
+  width: 54%;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 0 10px var(--c-green-60));
+  transform-origin: 50% 100%;
+  animation: tree-sway 3.6s ease-in-out infinite;
+}
+@keyframes tree-sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg) scale(1.03);
+  }
+}
 .star {
-  left: -12%;
-  top: 40%;
-  width: 20%;
+  right: -10%;
+  top: 14%;
+  width: 18%;
   aspect-ratio: 1;
   filter: drop-shadow(0 0 8px var(--c-gold));
   animation: anim-wiggle 2.8s ease-in-out infinite;
