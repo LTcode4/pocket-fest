@@ -11,8 +11,6 @@
 | 聖誕節 | 雪橇快遞 Sleigh Rush | https://sleigh-rush.web-interactive.org |
 | 萬聖節 | 步步驚魂 Step by Scream | https://step-by-scream.web-interactive.org |
 
-新增遊戲：在 `src/data/games.ts` 的 `GAMES` 加一筆（中英文標題、說明、網址、主色、主題 `theme`、點陣圖案 `DotPart[]`）。滑到哪張卡片，背景（`FestBackdrop.vue`）、標題動畫（`components/titles/`）與卡片外溢裝飾（`CardDeco.vue`）就切換成該節慶主題；新節慶需在這三處加上對應主題。英文版連結會自動加上 `en/`。
-
 ## 技術
 
 | 項目 | 使用 |
