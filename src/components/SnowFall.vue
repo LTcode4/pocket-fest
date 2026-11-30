@@ -1,5 +1,8 @@
 <template>
-  <div class="snowfall pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+  <div
+    class="snowfall pointer-events-none absolute inset-0 overflow-hidden"
+    :class="{ rise }"
+    aria-hidden="true">
     <span
       v-for="(f, i) in flakes"
       :key="i"
@@ -18,8 +21,9 @@
 </template>
 
 <script setup lang="ts">
-const props = withDefaults(defineProps<{ count?: number; colors?: string[] }>(), {
+const props = withDefaults(defineProps<{ count?: number; colors?: string[]; rise?: boolean }>(), {
   count: 28,
+  rise: false,
   colors: () => ['var(--c-white)'],
 });
 
@@ -48,6 +52,17 @@ const flakes = Array.from({ length: props.count }, (_, i) => {
   animation-timing-function: linear, ease-in-out;
   animation-iteration-count: infinite;
   animation-direction: normal, alternate;
+}
+.rise .flake {
+  top: 104%;
+  animation-name: snow-rise, snow-sway;
+  box-shadow: 0 0 6px currentColor;
+}
+@keyframes snow-rise {
+  to {
+    top: -4%;
+    opacity: 0;
+  }
 }
 @keyframes snow-fall {
   to {
