@@ -278,13 +278,13 @@ onBeforeUnmount(() => {
 }
 
 .deck {
-  --slot: 60%;
+  --slot: 64%;
   --gap: 4%;
 }
 @supports (container-type: size) {
   .deck {
     container-type: size;
-    --slot: min(60cqw, calc((100cqh - 6rem) / 2));
+    --slot: min(64cqw, calc((100cqh - 6rem) * 2 / 3));
     --gap: 4cqw;
   }
 }
@@ -320,7 +320,7 @@ onBeforeUnmount(() => {
   scroll-snap-stop: always;
 }
 .card {
-  aspect-ratio: 1 / 2;
+  aspect-ratio: 2 / 3;
   padding: 0 1rem 1.1rem;
   border: 3px dotted var(--accent);
   border-radius: 1.6rem;
@@ -348,9 +348,9 @@ onBeforeUnmount(() => {
   box-shadow: 0 2px 0 var(--c-black-60);
 }
 .emblem {
-  width: 84%;
+  width: 68%;
   aspect-ratio: 1;
-  margin: -42% 0 0.4rem;
+  margin: -34% 0 0.4rem;
   filter: drop-shadow(0 0 14px var(--accent));
 }
 .card-title {
