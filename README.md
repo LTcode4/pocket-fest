@@ -11,7 +11,7 @@
 | 聖誕節 | 雪橇快遞 Sleigh Rush | https://sleigh-rush.web-interactive.org |
 | 萬聖節 | 步步驚魂 Step by Scream | https://step-by-scream.web-interactive.org |
 
-新增遊戲：在 `src/data/games.ts` 的 `GAMES` 加一筆（中英文標題、說明、網址、主色、點陣圖案 `DotPart[]`）。沒有 `url` 的項目會顯示成「敬請期待」卡片。英文版連結會自動加上 `en/`。
+新增遊戲：在 `src/data/games.ts` 的 `GAMES` 加一筆（中英文標題、說明、網址、主色、點陣圖案 `DotPart[]`）。英文版連結會自動加上 `en/`。
 
 ## 技術
 

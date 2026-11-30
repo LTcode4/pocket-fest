@@ -53,7 +53,6 @@
             aria-roledescription="slide">
             <div
               class="card relative flex h-full flex-col items-center"
-              :class="{ 'is-soon': !game.url }"
               :style="{ '--accent': game.accent }">
               <div class="card-dots dither-dots pointer-events-none absolute inset-0" />
               <div class="relative flex w-full items-center justify-between">
@@ -70,16 +69,12 @@
               </ul>
               <div class="flex-1" />
               <a
-                v-if="game.url"
                 :href="gameUrl(game, locale)"
                 class="play-btn chubby-btn relative w-full py-2 text-title font-black text-white"
                 :class="locale === 'en' ? 'tracking-[0.2em]' : 'tracking-[0.3em]'"
                 :tabindex="i === active ? 0 : -1">
                 {{ t('home.play') }}
               </a>
-              <span v-else class="soon-btn relative w-full py-2 text-title font-black">
-                {{ t('home.soon') }}
-              </span>
             </div>
           </article>
           <div class="spacer" aria-hidden="true" />
@@ -448,16 +443,6 @@ onBeforeUnmount(() => {
   display: block;
   background: var(--accent);
   text-decoration: none;
-}
-.soon-btn {
-  display: block;
-  border: 3px dotted var(--c-white-60);
-  border-radius: 999px;
-  color: var(--c-white-60);
-}
-.is-soon .emblem {
-  opacity: 0.75;
-  animation-duration: 4.5s;
 }
 
 .arrow {

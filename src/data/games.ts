@@ -17,22 +17,13 @@ export interface GameEntry {
   title: Text;
   desc: Text;
   tags: Record<Locale, string[]>;
-  url?: string;
+  url: string;
   accent: string;
   art: DotPart[];
 }
 
 function ellipse(cx: number, cy: number, rx: number, ry: number) {
   return `M${cx - rx} ${cy}a${rx} ${ry} 0 1 0 ${rx * 2} 0a${rx} ${ry} 0 1 0 ${-rx * 2} 0Z`;
-}
-
-function star(cx: number, cy: number, outer: number, inner: number) {
-  const pts = Array.from({ length: 10 }, (_, i) => {
-    const r = i % 2 ? inner : outer;
-    const a = -Math.PI / 2 + (i * Math.PI) / 5;
-    return `${(cx + Math.cos(a) * r).toFixed(1)} ${(cy + Math.sin(a) * r).toFixed(1)}`;
-  });
-  return `M${pts.join('L')}Z`;
 }
 
 const GIFT: DotPart[] = [
@@ -52,11 +43,6 @@ const PUMPKIN: DotPart[] = [
   { d: 'M30 56H44L37 44Z', tone: 'gold' },
   { d: 'M56 56H70L63 44Z', tone: 'gold' },
   { d: 'M28 66H72L66 78L58 73L50 80L42 73L34 78Z', tone: 'gold' },
-];
-
-const SOON: DotPart[] = [
-  { d: star(50, 52, 40, 17), tone: 'gold' },
-  { d: ellipse(50, 52, 8, 8), tone: 'white' },
 ];
 
 export const GAMES: GameEntry[] = [
@@ -88,22 +74,8 @@ export const GAMES: GameEntry[] = [
     accent: 'var(--c-orange)',
     art: PUMPKIN,
   },
-  {
-    id: 'coming-soon',
-    festival: { zh: '下一個節日', en: 'Next Holiday' },
-    date: '? / ?',
-    title: { zh: '製作中…', en: 'In the Works…' },
-    desc: {
-      zh: '新的節慶小遊戲正在準備中，下次過節見',
-      en: 'A new holiday game is on its way. See you next holiday!',
-    },
-    tags: { zh: [], en: [] },
-    accent: 'var(--c-green)',
-    art: SOON,
-  },
 ];
 
 export function gameUrl(game: GameEntry, lang: Locale) {
-  if (!game.url) return undefined;
   return lang === 'en' ? `${game.url}en/` : game.url;
 }
