@@ -2,7 +2,7 @@
 
 節慶小遊戲合輯：滑動卡片挑一款，打開瀏覽器就能玩。點點風格、無圖片，所有圖案都是 SVG 點陣即時產生。
 
-正式連結：https://pocket-fest.web-interactive.org（英文版 `/en/`）
+正式連結：https://pocket-fest.web-interactive.org
 
 ## 收錄遊戲
 
