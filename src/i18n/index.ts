@@ -4,7 +4,7 @@ export type Locale = 'zh' | 'en';
 
 const zh = {
   'app.title': '節慶輕遊 Pocket Fest',
-  'app.description': '節慶小遊戲合輯，滑一滑挑一款，打開瀏覽器就能玩',
+  'app.description': '節慶小遊戲合輯，輕量快速 AI 製作，無圖低容量高支援度。',
   'home.titleLabel': '節慶輕遊',
   'home.subtitle': 'Pocket Fest',
   'home.play': '開始玩',
@@ -21,7 +21,8 @@ export type MessageKey = keyof typeof zh;
 
 const en: Record<MessageKey, string> = {
   'app.title': 'Pocket Fest',
-  'app.description': 'Bite-sized holiday games. Swipe, pick one, and play right in your browser.',
+  'app.description':
+    'Holiday mini-game collection. Light, fast and AI-made, with no images, a tiny footprint and wide device support.',
   'home.titleLabel': 'Pocket Fest',
   'home.subtitle': 'Holiday Mini Games',
   'home.play': 'PLAY',

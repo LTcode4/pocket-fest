@@ -1,7 +1,7 @@
 {
   "name": "pocket-fest",
   "version": "0.1.0",
-  "description": "節慶小遊戲合輯，滑一滑挑一款，打開瀏覽器就能玩",
+  "description": "節慶小遊戲合輯，輕量快速 AI 製作，無圖低容量高支援度。",
   "productName": "節慶輕遊 Pocket Fest",
   "author": "Ken <ken141718@gmail.com>",
   "private": true,
