@@ -64,7 +64,7 @@
       class="char"
       :style="{
         width: `${g.w}em`,
-        '--stroke': g.i % 2 ? 'var(--c-green)' : 'var(--c-red)',
+
         '--pop': `${0.1 + g.i * 0.08}s`,
         '--hop': `${0.9 + g.i * 0.22}s`,
       }">
@@ -143,7 +143,7 @@ text {
 }
 .t-main {
   fill: var(--c-white);
-  stroke: var(--stroke);
+  stroke: var(--c-red);
   stroke-width: 11px;
 }
 .t-shadow {
